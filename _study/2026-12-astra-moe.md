@@ -15,9 +15,15 @@ last_modified_at: 2026-12-07
   - (-): the expanding KV cache leads to OOM failures and severe workload imbalance (MoE stall) due to a small set of heavily-routed(hot) experts 
 
 ## Ideas: improving GPU efficiency by placing a small amount of compute placed inside the SSD
-- Related Works (near-memory design): MoNDE, HD-MoE
 - Built around a conventional NVMe SSD
 
 ## Appendix
-- FTL (Flash Translation Layer, 플래시 변환 계층)
-  - OS가 보내는 논리 주소 
+- Related Works (near-memory design + MoE)
+  - MoNDE, HD-MoE
+- Terms
+  - FTL (Flash Translation Layer, 플래시 변환 계층)
+    - 파일 시스템과 SSD의 NAND Flash 사이에서 데이터를 읽고 쓸 수 있도록 논리 주소와 물리 영역의 주소를 Mapping 하는 역할을 수행하며, 내부적으로 STL, BML, LLD의 세 가지 요소
+    - 파일 시스템(OS)는 섹터 단위인 반면, SSD는 페이지와 블록 단위의 주소를 가지는 것의 차이
+
+## References
+- https://performance.tistory.com/67
