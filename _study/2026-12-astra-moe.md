@@ -14,12 +14,16 @@ last_modified_at: 2026-12-07
   - (+): avoids PCIe bottlenecks
   - (-): the expanding KV cache leads to OOM failures and severe workload imbalance (MoE stall) due to a small set of heavily-routed(hot) experts 
 
-## Ideas: improving GPU efficiency by placing a small amount of compute placed inside the SSD
-- Built around a conventional NVMe SSD
+## Ideas
+- ASTRA-SSD: Augmenting a conventional SSD with only marginal structural changes and an edge-class Expert Processing Unit(EPU)
+  - TEP(Tile-based Expert Processing)
+- ASTRA-MoE: Orchestrating a hybrid execution model that keeps heavily-routed hot experts on the GPU and routes only the memory-bound cold tail to the SSD
+  - THER(Temportal Hot-Expert Replacement)
 
 ## Appendix
-- Related Works (near-memory design + MoE)
-  - MoNDE, HD-MoE
+- Related Works
+  - MoNDE, HD-MoE (near-memory design + MoE)
+  - MoE-Infinity (MoE decode speedup?)
 - Terms
   - FTL (Flash Translation Layer, 플래시 변환 계층)
     - 파일 시스템과 SSD의 NAND Flash 사이에서 데이터를 읽고 쓸 수 있도록 논리 주소와 물리 영역의 주소를 Mapping 하는 역할을 수행하며, 내부적으로 STL, BML, LLD의 세 가지 요소
