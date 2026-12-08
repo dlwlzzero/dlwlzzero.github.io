@@ -5,11 +5,11 @@ date: 2026-12-07
 last_modified_at: 2026-12-07
 ---
 
-## Problem: Support long-context MoE inference on GPU-alone system
-- data offloading
+## Problem: Support long-context MoE inference on current GPU-centric architectures
+- Single-GPU (Data Offloading Bottleneck)
   - expert pool을 CPU DRAM이나 NVMe SSD에 일부 저장하는 방식
   - PCIe bus를 통해서 expert weight를 이동하는 latency 비용이 존재함
-- multi-GPU expert parallelism
+- Multi-GPU (Expert Parallelism Inefficiencies)
   - distributes the static experts across a cluster's aggregate HBM
   - (+): avoids PCIe bottlenecks
   - (-): the expanding KV cache leads to OOM failures and severe workload imbalance (MoE stall) due to a small set of heavily-routed(hot) experts 
