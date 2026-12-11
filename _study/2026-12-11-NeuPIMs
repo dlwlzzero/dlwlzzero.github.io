@@ -13,10 +13,11 @@ last_modified_at: 2026-12-11
   - decoder block에서 GEMM과 GEMV 연산이 dependency를 가지므로 NPU와 PIM을 parallel하게 동작시키기 어려움
 
 ## Ideas
-- dual row buffers를 적용하여 변형된 bank 구조 (blocked mode 문제 해결)
+- Dual row buffers를 적용하여 변형된 bank 구조 (blocked mode 문제 해결)
   - one(PIM execution), the other(regular memory accesses) -> NPU와 PIM이 동일한 bank에 접근 가능해짐
   - 데이터 일관성 문제는 메모리 컨트롤러의 스케줄링을 통해서 방지함
-- sub-batch interleaving을 사용하여 NPU와 PIM을 최대한 parallel하게 동작시키고자 함
+- Sub-batch interleaving: batched LLM inferencing
+  - 
 
 ## Appendix
 - Related Works
