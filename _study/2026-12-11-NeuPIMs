@@ -6,13 +6,16 @@ last_modified_at: 2026-12-11
 ---
 
 ## Problem
-- GPU/TPU와 같은 NPU들은 GEMM 연산에 특화되어 있으나, GEMV 연산에 취약함. PIM은 보통 반대의 특성을 가짐
-- 현재 PIM 구조에서는 NPU와 PIM이 동시에 동작하지 못하는 "blocked" 구조임
-- LLM decoder block에서 GEMM과 GEMV 연산이 dependency를 가지므로 NPU와 PIM을 parallel하게 동작시키기 어려움
+- 1) existing GPU-based LLM inference serving system
+  - GPU/TPU(a.k.a NPU)들은 GEMM 연산에 특화되어 있으나, GEMV 연산에 의해서 under-utilization 문제가 발생함
+- 2) limitations of naive NPU-PIM integration
+  - naive한 방법으로는 "blocked" 구조이므로 NPU와 PIM이 concurrent하게 동작하지 못함
+  - decoder block에서 GEMM과 GEMV 연산이 dependency를 가지므로 NPU와 PIM을 parallel하게 동작시키기 어려움
 
 ## Ideas
-- GEMM 연산에 NPU, GEMV 연산에 PIM을 사용하는 구조
-- dual row buffers 를 적용하여 PIM의 bank 구조를 변형시킴
+- dual row buffers를 적용하여 변형된 bank 구조 (blocked mode 문제 해결)
+  - one(PIM execution), the other(regular memory accesses) -> NPU와 PIM이 동일한 bank에 접근 가능해짐
+  - 데이터 일관성 문제는 메모리 컨트롤러의 스케줄링을 통해서 방지함
 - sub-batch interleaving을 사용하여 NPU와 PIM을 최대한 parallel하게 동작시키고자 함
 
 ## Appendix
