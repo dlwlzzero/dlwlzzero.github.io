@@ -21,5 +21,11 @@ last_modified_at: 2026-12-11
 ## Appendix
 - Related Works
 - Terms
+  - tFAW(Four Activate Window): DRAM 타이밍 파라미터로, ACT(activate) 명령을 최대 4번까지만 보낼 수 있다는 제약
+    - 이유: ACT는 row 전체를 sense amp로 읽어 오는 동작이라 순간 전류가 크기 때문에 전압 강하가 생겨 오동작할 위험이 존재
+    - JEDEC 표준 (어떤 tFAW 구간을 잘라 봐도 ACT는 4개 이하) <-> bank-level parallelism
+  - PRECHARGE
+    - DRAM에서 데이터를 읽는 방식(ACT 과정): bitline에 기준전압(VDD/2) 세팅 -> bitline과 셀 전압의 차이를 sense amp로 증폭함 -> 셀 전하 restore (tRAS)
+    - ACT 후 bitline의 값이 0 또는 VDD로 포화된 상태이므로 PRECHARGE를 통해 기준전압으로 세팅해야 함 (tRP)
 
 ## References
