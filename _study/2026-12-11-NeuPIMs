@@ -15,9 +15,13 @@ last_modified_at: 2026-12-11
 ## Ideas
 - Dual row buffers를 적용하여 변형된 bank 구조 (blocked mode 문제 해결)
   - one(PIM execution), the other(regular memory accesses) -> NPU와 PIM이 동일한 bank에 접근 가능해짐
-  - 데이터 일관성 문제는 메모리 컨트롤러의 스케줄링을 통해서 방지함
-- Sub-batch interleaving: batched LLM inferencing
-  - 
+  - 데이터 일관성 문제는 메모리 컨트롤러의 스케줄링을 통해서 방지함 -> PIM cmds가 일반 memory read/write cmds보다 priority가 높음
+  - MHA Layer에 대해서 PIM(Logit)과 vector unit(softmax)이 overlapping되어 동작할 수 있음
+- Sub-batch interleaving: batched LLM inferencing (utilization 향상)
+  - MHA Layer의 one large batch를 two sub-batch로 나누는 방식
+    - systolic unit에서의 GEMM 연산이 dominant -> vector/PIM unit에서의 GEMV 연산이 hiding 됨
+    - channel load balancing algorithm -> places a request with the longest token length in the channel with minimal load
+    - sub-batch partitioning algorithm -> dividing the requests for each channel into halves
 
 ## Appendix
 - Related Works
