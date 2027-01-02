@@ -260,3 +260,22 @@ pre > code { background:none; border:0; padding:0; font-size:inherit; }
 .theme-switch button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
 .site-header .wrapper { gap:24px; }
 .site-header-right { display:flex; align-items:center; gap:22px; }
+/* Match home-page text and shared chrome to the body font. */
+.site-title,
+.site-footer .wrapper,
+.theme-switch button,
+.home h2,
+.home h3 + p em,
+.home th,
+.home-main > p:first-child,
+.home-main > p.fact,
+.home summary::before,
+.home .role-sub,
+.home .post-meta,
+.home .rss-subscribe,
+.home figcaption,
+.home code,
+.home pre,
+.home .cv-toc .cv-toc-sec {
+  font-family: var(--sans);
+}
