@@ -159,6 +159,10 @@ pre > code { background:none; border:0; padding:0; font-size:inherit; }
 /* ---------- home: intro + sticky section index ---------- */
 .home { padding-top:64px; }
 .home-intro { max-width:640px; }
+.home-intro { max-width:none; display:flex; align-items:center; justify-content:space-between; gap:24px;  }
+.home .home-intro h1 { margin:0; min-width:0; }
+.home-portrait { width:160px; height:160px; object-fit:cover; border-radius:50%; flex-shrink:0; }
+@media (max-width:480px) { .home-intro { gap:16px; } .home .home-intro h1 { font-size:clamp(30px, 8vw, 42px); } .home-portrait { width:96px; height:96px; } }
 .home-intro h1 { font-size:52px; line-height:1.06; letter-spacing:-0.03em; font-weight:500; margin:0 0 20px; }
 /* opt-in lead treatment for the intro paragraphs above the first h2 in index.md */
 .home-main > p.lead { font-size:19px; line-height:1.65; }
